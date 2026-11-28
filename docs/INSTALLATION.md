@@ -11,7 +11,7 @@
 
 ## Requirements
 
-- PHP `>=8.2 <8.6`
+- PHP `>=8.2 <8.7`
 - Symfony 7.4+ or 8 (`config`, `dependency-injection`, `http-kernel`, `http-foundation`, `console`, `process`, `yaml`)
 - **LibreOffice Writer** on the system (`libreoffice-writer` / `soffice`) — **required**
 - [League Flysystem](https://github.com/thephpleague/flysystem) 3.x — optional, not installed by the bundle; only needed for `PdfExporter::toFlysystem()`
