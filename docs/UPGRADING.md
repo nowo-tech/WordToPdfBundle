@@ -7,6 +7,7 @@
   - [Breaking changes](#breaking-changes)
 - [From 1.2.7 to 1.2.8](#from-127-to-128)
 - [Unreleased](#unreleased)
+- [To 1.7.2](#to-172)
 - [To 1.7.1](#to-171)
 - [To 1.7.0](#to-170)
 - [To 1.7.0](#to-170-1)
@@ -77,6 +78,14 @@ composer update nowo-tech/word-to-pdf-bundle
 ```
 
 ## Unreleased
+
+## To 1.7.2
+
+From **1.7.1**:
+
+```bash
+composer update nowo-tech/word-to-pdf-bundle
+```
 
 ## To 1.7.1
 
