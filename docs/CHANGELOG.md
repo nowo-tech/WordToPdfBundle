@@ -37,6 +37,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Documentation
+
+- REQ-RUNTIME-004: new "Runtime settings" section in docs/CONFIGURATION.md. None of the settings is DB-capable: the
+  limits `max_batch_size`, `max_source_bytes` and `timeout` bound the LibreOffice subprocess that converts untrusted
+  documents (security controls), and the rest is binary, path, filter and boot wiring, so the bundle has no settings
+  port and no `runtime_settings` option. No code change.
+
 ## [1.7.2] - 2026-12-13
 
 ### Changed

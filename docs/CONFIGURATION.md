@@ -9,6 +9,7 @@ Root key: `nowo_word_to_pdf`.
 - [Flysystem export](#flysystem-export)
 - [Deprecated keys](#deprecated-keys)
 - [Sample file](#sample-file)
+- [Runtime settings (REQ-RUNTIME-004)](#runtime-settings-req-runtime-004)
 
 ## Profiles (REQ-CFG)
 
@@ -75,3 +76,29 @@ Deprecated since **1.4** (they never had any effect; setting them now triggers a
 ## Sample file
 
 See `src/Resources/config/nowo_word_to_pdf.yaml`.
+
+## Runtime settings (REQ-RUNTIME-004)
+
+**None DB-capable; every setting is env-only, so the bundle has no settings port, no Instance Settings section and no
+`runtime_settings` option.** This is the documentation-only path of REQ-RUNTIME-004 (rule 6).
+
+The bundle hands documents it does not trust to a LibreOffice subprocess. Its limits (`max_batch_size`,
+`max_source_bytes`, `timeout`) are the **security controls** that bound that work (DoS guards, fail-closed: a larger
+batch or file is refused, a slower conversion is killed); a value from the database could raise them, so they never
+come from it. The binary, the temp directory, the filter and the boot check decide which program runs, where it writes
+and whether the kernel boots (compile-time wiring and paths on disk). The bundle has no database and must work without
+one.
+
+| Key | Type | Default | Secret | Env-only | Why env-only |
+| --- | --- | --- | --- | --- | --- |
+| `max_batch_size` | int (≥ 1) | `10` | no | yes | **security control**: most sources accepted by `convertMany()` (DoS guard, fail-closed) |
+| `profiles.<name>.max_source_bytes` | int (≥ 1) | `52428800` | no | yes | **security control**: largest source file handed to LibreOffice (fail-closed) |
+| `profiles.<name>.timeout` | int (≥ 1, s) | `180` (`PROCESS_TIMEOUT`) | no | yes | **security control**: wall-clock and idle limit of the LibreOffice process (DoS guard) |
+| `engine`, `default_profile` | string | `libreoffice` / `default` | no | yes | wiring: the backend and the profile used without a name (validated at build time) |
+| `profiles.<name>.binary_path`, `profiles.<name>.temp_dir` | string\|null | `null` (auto-detect / system temp) | no | yes | **security control**: which program is executed and where it writes (paths on disk) |
+| `profiles.<name>.filter`, `profiles.<name>.min_version` | string / string\|null | `pdf:writer_pdf_Export` / `null` | no | yes | arguments and version floor of the converter process |
+| `profiles.<name>.check_on_boot`, `profiles.<name>.boot_failure` | bool / enum | `false` / `exception` | no | yes | bootstrap: whether the boot listener exists and what it does when the binary is missing (before any database) |
+| `profiles.<name>.export.filename`, `profiles.<name>.export.flysystem_adapter` | string / string\|null | `document.pdf` / `null` | no | yes | presentation default of the download name and compile-time wiring of the Flysystem service |
+| `profiles.<name>.export.storage`, `profiles.<name>.export.local_path` | — | — | no | yes | deprecated since 1.4, no effect |
+
+The bundle owns no secret, stores nothing and makes no outbound request.
