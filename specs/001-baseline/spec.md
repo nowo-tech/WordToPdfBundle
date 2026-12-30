@@ -105,6 +105,7 @@ Production source count: every PHP class under `src/` plus `src/Resources/config
 | SC-02 | `make release-check` passes (including demo HTTP smoke when demos present). |
 | SC-03 | FrankenPHP demo documents timeout hierarchy and `FRANKENPHP_MODE`. |
 | SC-04 | `docs/FRANKENPHP-WORKER-AUDIT.md` records a viable verdict for scenario B (no kernel reset). |
+| SC-05 | [`code-inventory.md`](code-inventory.md) maps **27/27** files under `src/` (100%), the same number that `git ls-files src` lists. |
 
 ## Out of scope
 
