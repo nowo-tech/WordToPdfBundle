@@ -1,6 +1,6 @@
 # WordToPdfBundle — Symfony 8 demo (FrankenPHP + LibreOffice Writer)
 
-See also [docs/DEMO-FRANKENPHP.md](../docs/DEMO-FRANKENPHP.md) for worker mode, troubleshooting, and conventions.
+See also [docs/DEMO-FRANKENPHP.md](../../docs/DEMO-FRANKENPHP.md) for worker mode, troubleshooting, and conventions.
 
 ## Start
 
